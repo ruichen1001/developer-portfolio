@@ -1,56 +1,56 @@
-import WithPWA from "next-pwa";
+// import WithPWA from "next-pwa";
 
-const withPWA = WithPWA({
-  dest: "public",
-  disable: process.env.NODE_ENV === "development",
-  register: true,
-  scope: "/",
-  sw: "service-worker.js",
-});
+// const withPWA = WithPWA({
+//   dest: "public",
+//   disable: process.env.NODE_ENV === "development",
+//   register: true,
+//   scope: "/",
+//   sw: "service-worker.js",
+// });
 
-/**
- * @type {import('next').NextConfig}
- */
-// @ts-ignore
-const config = withPWA({
-  reactStrictMode: true,
-
-  // ✅ REQUIRED for Docker production
-  //output: "standalone",
-  output: "export",
-  basePath: '/developer-portfolio',
-    trailingSlash: true,
-  images: {
-    unoptimized: true,
-  },
-    /**
-   * If you are using `appDir` then you must comment the below `i18n` config out.
-   *
-   * @see https://github.com/vercel/next.js/issues/41980
-   */
-  i18n: {
-    locales: ["en"],
-    defaultLocale: "en",
-  },
-});
-
-export default config;
-
-
-// /** @type {import('next').NextConfig} */
-
-// const config = {
+// /**
+//  * @type {import('next').NextConfig}
+//  */
+// // @ts-ignore
+// const config = withPWA({
 //   reactStrictMode: true,
 
+//   // ✅ REQUIRED for Docker production
+//   //output: "standalone",
 //   output: "export",
-
-//   basePath: "/developer-portfolio",
-
-//   trailingSlash: true,
-
+//   basePath: '/developer-portfolio',
+//     trailingSlash: true,
 //   images: {
 //     unoptimized: true,
 //   },
-// };
+//     /**
+//    * If you are using `appDir` then you must comment the below `i18n` config out.
+//    *
+//    * @see https://github.com/vercel/next.js/issues/41980
+//    */
+//   i18n: {
+//     locales: ["en"],
+//     defaultLocale: "en",
+//   },
+// });
 
 // export default config;
+
+
+/** @type {import('next').NextConfig} */
+
+const config = {
+  reactStrictMode: true,
+
+  output: "export",
+
+  basePath: "/developer-portfolio",
+
+  trailingSlash: true,
+
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default config;
